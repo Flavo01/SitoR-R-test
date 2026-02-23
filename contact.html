@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Paws Pantry</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Paws Pantry</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact-main">
+    <section class="container section-block contact-layout">
+      <div>
+        <h1>Visit or Contact Us</h1>
+        <p>Have questions about ingredients, allergies, or stock availability? Reach out below.</p>
+
+        <div class="contact-details">
+          <p><strong>Address:</strong> 128 Market Street, Brookfield</p>
+          <p><strong>Phone:</strong> (555) 018-PAWS</p>
+          <p><strong>Email:</strong> hello@pawspantry.example</p>
+          <p><strong>Hours:</strong> Mon-Sat 9:00 AM-7:00 PM, Sun 10:00 AM-4:00 PM</p>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="pet-type">Pet Type</label>
+        <select id="pet-type" name="pet-type" required>
+          <option value="">Choose one</option>
+          <option>Dog</option>
+          <option>Cat</option>
+          <option>Dog & Cat</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit" class="button">Send Inquiry</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        status.textContent = 'Please complete all fields before sending your inquiry.';
+        status.classList.add('error');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      status.textContent = `Thanks, ${name}! We received your inquiry and will reply soon.`;
+      status.classList.remove('error');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
